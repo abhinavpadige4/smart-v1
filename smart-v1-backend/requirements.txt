@@ -1,0 +1,26 @@
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pydantic
+pydantic-settings
+python-dotenv
+pandas
+polars
+xgboost
+lightgbm
+scikit-learn
+# --- Existing backend ---
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg2-binary
+pydantic
+pydantic-settings
+python-dotenv
+
+# --- RAG Phase ---
+litellm
+qdrant-client>=1.11.0   # Changed from Pinecone
+tqdm
+cohere>=5.5.0           # For Reranking

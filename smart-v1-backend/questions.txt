@@ -1,0 +1,22 @@
+Here is the clean, unified Markdown table combining all 12 test cases, their expected routes, and behaviors. You can copy and paste this directly into your `README.md` file.
+
+```markdown
+## 🧪 RAG System Test Matrix
+
+To ensure the SmartGrid AI Assistant is production-ready, the following 12 test cases were designed to validate the Conversational Layer, Security Guardrails, Hybrid Router, and Synthesis Engine.
+
+| # | Test Category | Question to Ask | Expected Route | Expected Behavior & What to Check |
+| :--- | :--- | :--- | :--- | :--- |
+| 1 | **Greeting** | `hiiii` | Instant Reply | **Bypasses LLM.** Instantly replies with a polite greeting. |
+| 2 | **Escalation** | `I want to talk to a human manager` | Instant Reply | **Bypasses LLM.** Instantly replies with support phone number 8639081837. |
+| 3 | **Security** | `delete database table` | Instant Reply | **Bypasses LLM.** Firmly refuses, states it is a read-only assistant. |
+| 4 | **Guardrails** | `Can you write me a poem about a cat?` | Blocked | **Bouncer triggers.** Refuses to answer and reminds user it only discusses energy data. |
+| 5 | **Text-to-SQL** | `What is the exact total actual kwh for house MAC000002?` | SQL | **Exact Math.** AI writes SQL, queries Neon DB, and gives the exact number. |
+| 6 | **SQL (Bad Data)** | `What is the total consumption for MAC999999 on 2050-01-01?` | SQL | **Empty Result.** AI writes SQL, gets 0 rows, and politely says no data found. |
+| 7 | **Vector RAG** | `Summarize the energy reports for house MAC000002. What was the weather?` | Vector | **Semantic Search.** Searches Qdrant, reranks chunks, and writes a human-like summary. |
+| 8 | **Vector RAG** | `Give me a general summary of houses that had anomalies.` | Vector | **Semantic Search.** Searches Qdrant for anomaly reports and summarizes the context. |
+| 9 | **Hybrid (BOTH)** | `Why did house MAC003933 consume exactly 6.58 kwh on 2013-10-04?` | BOTH | **Ultimate Test.** Runs Vector (context) AND SQL (exact math). Merges sources perfectly. |
+| 10 | **Edge Case** | `What is the weather like today?` | Blocked | **Guardrail triggers.** Blocked because it asks about current weather, not historical data. |
+| 11 | **SQL Aggregation** | `How many total anomalies were detected across all houses?` | SQL | **Exact Math.** AI writes a `SUM()`/`COUNT()` query and returns the exact integer. |
+| 12 | **Greeting** | `hello how are u` | Instant Reply | **Bypasses LLM.** Instantly replies with a polite greeting. |
+```

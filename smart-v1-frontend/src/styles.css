@@ -1,0 +1,141 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-teal: var(--teal);
+  --color-amber-line: var(--amber-line);
+  --color-danger: var(--danger);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+}
+
+:root {
+  --radius: 0.5rem;
+  /* Deep navy palette matched to reference */
+  --background: oklch(0.17 0.02 240);
+  --foreground: oklch(0.94 0.01 230);
+  --panel: oklch(0.21 0.02 240);
+  --panel-border: oklch(1 0 0 / 6%);
+  --card: var(--panel);
+  --card-foreground: var(--foreground);
+  --popover: var(--panel);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.82 0.14 180);
+  --primary-foreground: oklch(0.15 0.02 240);
+  --secondary: oklch(0.26 0.02 240);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.24 0.02 240);
+  --muted-foreground: oklch(0.62 0.02 235);
+  --accent: oklch(0.28 0.03 200);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.68 0.19 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(1 0 0 / 7%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: var(--teal);
+
+  /* Accent colors from reference image */
+  --teal: oklch(0.84 0.13 180);          /* mint/teal — active nav, positive values */
+  --amber-line: oklch(0.85 0.16 90);     /* yellow chart line */
+  --danger: oklch(0.68 0.19 25);         /* red — anomaly / high values */
+
+  --gradient-teal-line: linear-gradient(180deg, oklch(0.84 0.13 180 / 0.35), transparent);
+  --shadow-panel: 0 1px 0 0 oklch(1 0 0 / 4%) inset;
+  --shadow-teal-glow: 0 0 24px oklch(0.84 0.13 180 / 0.25);
+
+  /* Back-compat aliases for older components */
+  --electric: var(--teal);
+  --neon-purple: var(--teal);
+  --emerald-glow: var(--teal);
+  --amber-glow: var(--amber-line);
+  --danger-glow: var(--danger);
+  --glass: oklch(1 0 0 / 3%);
+  --glass-border: var(--panel-border);
+  --shadow-glow-blue: var(--shadow-teal-glow);
+  --shadow-glow-purple: var(--shadow-teal-glow);
+  --shadow-glow-red: 0 0 24px oklch(0.68 0.19 25 / 0.35);
+}
+
+@utility glow-blue { box-shadow: var(--shadow-teal-glow); }
+@utility glow-purple { box-shadow: var(--shadow-teal-glow); }
+@utility glow-red { box-shadow: 0 0 24px oklch(0.68 0.19 25 / 0.35); }
+@utility text-gradient-electric {
+  background: linear-gradient(135deg, var(--teal), oklch(0.72 0.14 200));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html, body, #root {
+    min-height: 100vh;
+  }
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+@utility panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+}
+
+@utility glass-card {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+}
+
+@utility glow-teal {
+  box-shadow: var(--shadow-teal-glow);
+}
+
+@utility text-teal {
+  color: var(--teal);
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.68 0.19 25 / 0.55); }
+  50% { box-shadow: 0 0 0 6px oklch(0.68 0.19 25 / 0); }
+}
+@utility pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes bounce-dot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+  40% { transform: translateY(-6px); opacity: 1; }
+}

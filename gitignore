@@ -1,0 +1,108 @@
+# =========================================================
+# SmartGrid AI (smart-v1) — root .gitignore
+# Covers: smart-v1-backend (Python/FastAPI) +
+#         smart-v1-frontend (TanStack Start/Vite/Wrangler/Lovable)
+# =========================================================
+
+# -------------------- Python (backend) --------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Byte-compiled / caches at any depth (app/core, app/routers, app/schemas,
+# app/services, and the root all showed __pycache__ in your tree)
+**/__pycache__/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+smart-v1-backend/venv/
+smart-v1-backend/.venv/
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# Type checkers / linters
+.mypy_cache/
+.ruff_cache/
+
+# -------------------- Data & model artifacts --------------------
+# Raw/processed data dumps — too large for git, regenerate via scripts/
+smart-v1-backend/data/
+smart-v1-backend/v4_processed/
+*.parquet
+*.csv
+*.feather
+
+# Trained model files (keep in release artifacts / cloud storage, not git)
+*.json.model
+*.txt.model
+models/*.json
+models/*.txt
+
+# -------------------- Node / Frontend (general) --------------------
+node_modules/
+smart-v1-frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# -------------------- Vite --------------------
+.vite/
+smart-v1-frontend/.vite/
+*.local
+
+# -------------------- TanStack Start --------------------
+.tanstack/
+smart-v1-frontend/.tanstack/
+
+# -------------------- Cloudflare Wrangler --------------------
+.wrangler/
+smart-v1-frontend/.wrangler/
+.dev.vars
+
+# -------------------- Lovable --------------------
+.lovable/
+smart-v1-frontend/.lovable/
+
+# -------------------- Build output --------------------
+.output/
+smart-v1-frontend/.output/
+.next/
+.nuxt/
+.svelte-kit/
+
+# -------------------- Editor / OS --------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# -------------------- Logs --------------------
+*.log
+logs/
+
+# -------------------- Diagram render cache (keep .puml, drop temp render junk) --------------------
+diagrams/*.svg
+diagrams/*.tmp
