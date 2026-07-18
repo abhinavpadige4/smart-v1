@@ -1,5 +1,0 @@
-INFO:     Started server process [40300]
-INFO:     Waiting for application startup.
-2026-07-17 10:03:26,631 INFO [smartgrid] DB connection OK
-INFO:     Application startup complete.
-INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
