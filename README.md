@@ -209,7 +209,7 @@ graph TD
 
 ---
 
-## Key Engineering Decisions (Viva Prep)
+## Key Engineering Decisions 
 
 - **Bi-encoder vs. cross-encoder:** embeddings (bi-encoder) narrow millions of docs to 20 candidates in ~0.01s; Cohere's reranker (cross-encoder) reads question+doc together to pick the true top 3 — combining speed and accuracy.
 - **Why a hybrid router:** vector search hallucinates numbers, SQL has no narrative context — the router LLM sends context questions to Vector, math questions to SQL, and splits+merges for both.
