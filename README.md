@@ -2,7 +2,7 @@
 
 **Enterprise-grade energy analytics + Hybrid RAG chatbot**, built on 5,500 London households' smart meter data. Raw readings are cleaned and shrunk, time-series features are engineered, an ensemble ML model forecasts consumption and flags anomalies, and a Hybrid Retrieval-Augmented Generation (RAG) chatbot answers natural-language questions using both **Vector Search** and **Text-to-SQL**.
 
-📄 Full documentation: [`SmartGrid_AI_Documentation.docx`](./SmartGrid_AI_Documentation.docx) · Diagram sources: [`/diagrams`](./diagrams)
+📄 Full documentation: [`SmartGrid_AI_Documentation.docx`](./smart-v1-document.pdf) ·
 
 ---
 
